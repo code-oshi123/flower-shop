@@ -889,9 +889,14 @@
           >
             <h3 class="font-display text-xl text-slate-900">Send us a message</h3>
             <p class="mt-1 text-xs text-slate-600">
-              This is a demo form; messages are not actually sent.
+              Messages are sent via Formspree.
             </p>
-            <form class="mt-4 space-y-3 text-xs">
+            <form
+              id="contact-form"
+              action="https://formspree.io/f/xojkqnwy"
+              method="POST"
+              class="mt-4 space-y-3 text-xs"
+            >
               <div>
                 <label for="contact-name" class="mb-1 block font-medium text-slate-700"
                   >Name</label
@@ -899,6 +904,8 @@
                 <input
                   id="contact-name"
                   type="text"
+                  name="name"
+                  required
                   class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-xs text-slate-800 input-focus-ring"
                   placeholder="Your name"
                 />
@@ -910,6 +917,8 @@
                 <input
                   id="contact-email"
                   type="email"
+                  name="email"
+                  required
                   class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-xs text-slate-800 input-focus-ring"
                   placeholder="you@example.com"
                 />
@@ -921,12 +930,14 @@
                 <textarea
                   id="contact-message"
                   rows="3"
+                  name="message"
+                  required
                   class="w-full resize-none rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-xs text-slate-800 input-focus-ring"
                   placeholder="Tell us about your occasion."
                 ></textarea>
               </div>
               <button
-                type="button"
+                type="submit"
                 class="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-md shadow-slate-900/30 hover:bg-slate-800"
               >
                 Send message

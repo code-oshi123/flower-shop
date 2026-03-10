@@ -84,6 +84,7 @@ const cartSubtotalEl = select("cart-subtotal");
 const cartSummaryEl = select("cart-summary");
 const toggleCheckoutBtn = select("toggle-checkout");
 const checkoutForm = select("checkout-form");
+const contactForm = document.getElementById("contact-form");
 const toast = select("toast");
 const toastMessage = select("toast-message");
 const scrollToAboutBtn = select("scroll-to-about");
@@ -548,4 +549,41 @@ renderProducts("all");
 updateCartBadge();
 updateCartSummary();
 renderCartItems();
+
+// Contact form -> Formspree submit
+if (contactForm) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn?.textContent;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
+
+    try {
+      const formData = new FormData(contactForm);
+      const res = await fetch(contactForm.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+
+      if (!res.ok) {
+        throw new Error("Formspree request failed");
+      }
+
+      contactForm.reset();
+      showToast("Message sent! We’ll reply soon ✿");
+    } catch {
+      showToast("Couldn’t send message. Please try again.");
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText || "Send message";
+      }
+    }
+  });
+}
 
