@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloomy Twist | Handmade Flower Shop</title>
+    <meta
+      name="description"
+      content="Bloomy Twist is a handmade flower shop offering bespoke bouquets and floral gifts for every occasion."
+    />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Playfair Display"', "serif"],
+              body: ['"Inter"', "system-ui", "sans-serif"],
+            },
+            colors: {
+              blush: {
+                50: "#fff7fb",
+                100: "#ffeef6",
+                200: "#ffd6e7",
+                300: "#ffb4cf",
+                400: "#ff8bb3",
+                500: "#fb5f96",
+                600: "#e1347a",
+                700: "#bf215f",
+                800: "#971b4c",
+                900: "#781842",
+              },
+              sage: {
+                50: "#f5faf7",
+                100: "#e4f4ea",
+                200: "#c4e6cf",
+                300: "#9fd4b1",
+                400: "#6fb886",
+                500: "#4b9b67",
+                600: "#357953",
+                700: "#285d42",
+                800: "#214a36",
+                900: "#173326",
+              },
+            },
+            boxShadow: {
+              "soft-card":
+                "0 10px 25px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(15, 23, 42, 0.06)",
+            },
+            backgroundImage: {
+              "flower-gradient":
+                "radial-gradient(circle at top left, #ffeef6 0, transparent 60%), radial-gradient(circle at bottom right, #e4f4ea 0, transparent 55%)",
+            },
+          },
+        },
+      };
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Custom Styles -->
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .card-3d {
+        transform-style: preserve-3d;
+        transition: transform 300ms ease, box-shadow 300ms ease,
+          background-color 300ms ease;
+      }
+
+      .card-3d:hover {
+        transform: translateY(-6px) rotateX(6deg) rotateY(-6deg);
+      }
+
+      .card-3d::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          circle at 10% 0,
+          rgba(255, 255, 255, 0.8),
+          transparent 55%
+        );
+        opacity: 0;
+        transition: opacity 300ms ease;
+        pointer-events: none;
+      }
+
+      .card-3d:hover::before {
+        opacity: 1;
+      }
+
+      .image-zoom {
+        overflow: hidden;
+      }
+
+      .image-zoom img {
+        transition: transform 400ms ease;
+        transform-origin: center;
+      }
+
+      .image-zoom:hover img {
+        transform: scale(1.08);
+      }
+
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 600ms ease, transform 600ms ease;
+      }
+
+      .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .nav-blur {
+        backdrop-filter: blur(16px);
+      }
+
+      .input-focus-ring:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(251, 95, 150, 0.3);
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-flower-gradient bg-fixed text-slate-800 font-body"
+  >
+    <!-- Overlay Gradient -->
+    <div
+      class="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,182,193,0.32),transparent_55%),radial-gradient(circle_at_80%_0,rgba(173,216,230,0.25),transparent_55%),radial-gradient(circle_at_0_100%,rgba(144,238,144,0.25),transparent_55%)] -z-10"
+    ></div>
+
+    <!-- Navbar -->
+    <header
+      class="fixed inset-x-0 top-0 z-30 border-b border-white/40 bg-white/70 nav-blur"
+    >
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <a href="#home" class="flex items-center gap-3">
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blush-400 to-sage-400 shadow-md"
+          >
+            <span class="text-xl">✿</span>
+          </span>
+          <div class="leading-tight">
+            <p class="font-display text-lg tracking-tight text-slate-900">
+              Bloomy Twist
+            </p>
+            <p class="text-xs text-slate-500">Handmade Flower Studio</p>
+          </div>
+        </a>
+
+        <div class="hidden items-center gap-8 md:flex">
+          <a
+            href="#home"
+            class="text-sm font-medium text-slate-700 transition hover:text-blush-600"
+            >Home</a
+          >
+          <a
+            href="#shop"
+            class="text-sm font-medium text-slate-700 transition hover:text-blush-600"
+            >Shop</a
+          >
+          <a
+            href="#about"
+            class="text-sm font-medium text-slate-700 transition hover:text-blush-600"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="text-sm font-medium text-slate-700 transition hover:text-blush-600"
+            >Contact</a
+          >
+          <button
+            id="cart-button"
+            class="group relative flex items-center gap-2 rounded-full bg-slate-900 px-4 py-1.5 text-sm font-medium text-white shadow-lg shadow-slate-900/15 transition hover:bg-slate-800"
+          >
+            <span class="text-base">🛒</span>
+            <span>Cart</span>
+            <span
+              id="cart-count"
+              class="ml-1 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-blush-400 px-1 text-xs font-semibold text-slate-900 transition group-hover:bg-blush-300"
+              >0</span
+            >
+          </button>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button
+          id="mobile-menu-toggle"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-slate-700 shadow-md shadow-slate-900/10 md:hidden"
+        >
+          <span class="sr-only">Toggle menu</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            class="h-5 w-5"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden border-t border-white/60 bg-white/90 px-4 pb-4 pt-2 shadow-md md:hidden"
+      >
+        <div class="flex flex-col gap-2">
+          <a
+            href="#home"
+            class="rounded-full px-3 py-2 text-sm font-medium text-slate-700 hover:bg-blush-50"
+            >Home</a
+          >
+          <a
+            href="#shop"
+            class="rounded-full px-3 py-2 text-sm font-medium text-slate-700 hover:bg-blush-50"
+            >Shop</a
+          >
+          <a
+            href="#about"
+            class="rounded-full px-3 py-2 text-sm font-medium text-slate-700 hover:bg-blush-50"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="rounded-full px-3 py-2 text-sm font-medium text-slate-700 hover:bg-blush-50"
+            >Contact</a
+          >
+          <button
+            id="cart-button-mobile"
+            class="mt-1 inline-flex items-center justify-between rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-lg shadow-slate-900/15"
+          >
+            <span class="flex items-center gap-2">
+              <span class="text-base">🛒</span>
+              <span>Cart</span>
+            </span>
+            <span
+              id="cart-count-mobile"
+              class="ml-2 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-blush-400 px-1 text-xs font-semibold text-slate-900"
+              >0</span
+            >
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="pt-24 pb-16">
+      <!-- Home / Hero Section -->
+      <section
+        id="home"
+        class="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 pb-20 pt-10 lg:flex-row lg:pb-24 lg:pt-16"
+      >
+        <div class="flex-1 space-y-5 fade-in-up">
+          <p class="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-sage-700 shadow-sm shadow-slate-900/5">
+            <span class="h-1.5 w-1.5 rounded-full bg-blush-400"></span>
+            Hand-tied bouquets, made with love
+          </p>
+          <h1
+            class="font-display text-4xl leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl"
+          >
+            Bloom your moments
+            <span
+              class="bg-gradient-to-r from-blush-500 via-sage-500 to-blush-400 bg-clip-text text-transparent"
+              >beautifully</span
+            >.
+          </h1>
+          <p class="max-w-xl text-sm text-slate-600 sm:text-base">
+            Discover delicately handcrafted bouquets and floral keepsakes, designed in soft
+            pastels to celebrate birthdays, anniversaries, slow mornings, and everything in
+            between.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="#shop"
+              class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blush-500/30 transition hover:shadow-xl hover:shadow-blush-500/40"
+            >
+              Shop bouquets
+              <span aria-hidden="true">→</span>
+            </a>
+            <button
+              id="scroll-to-about"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-300/70 bg-white/70 px-4 py-2 text-sm font-medium text-slate-800 shadow-sm hover:border-blush-300 hover:text-blush-700"
+            >
+              Learn our story
+            </button>
+          </div>
+          <dl class="mt-4 grid max-w-md grid-cols-3 gap-4 text-xs text-slate-600 sm:text-sm">
+            <div>
+              <dt class="font-semibold text-slate-900">Same-day</dt>
+              <dd>Local deliveries within city</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-slate-900">Eco-wrapped</dt>
+              <dd>Recyclable paper & twine</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-slate-900">Handmade</dt>
+              <dd>Every bouquet unique</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="flex-1 fade-in-up">
+          <div
+            class="relative mx-auto grid max-w-md grid-cols-2 gap-4 rounded-3xl bg-white/80 p-4 shadow-soft-card backdrop-blur-sm"
+          >
+            <div
+              class="card-3d relative col-span-2 overflow-hidden rounded-2xl bg-gradient-to-br from-blush-200/70 via-white to-sage-100/80 p-4 shadow-soft-card"
+            >
+              <div class="image-zoom rounded-2xl bg-white/60 p-2">
+                <img
+                  src="https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Pastel bouquet of handmade flowers"
+                  class="h-56 w-full rounded-xl object-cover"
+                />
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-medium uppercase tracking-[0.18em] text-slate-500">
+                    Signature bouquet
+                  </p>
+                  <p class="font-display text-lg text-slate-900">
+                    Sunrise Whispers
+                  </p>
+                </div>
+                <p class="rounded-full bg-white/80 px-3 py-1 text-sm font-semibold text-blush-600">
+                  $48
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="card-3d relative overflow-hidden rounded-2xl bg-gradient-to-br from-sage-100 via-white to-blush-100 p-3 shadow-soft-card"
+            >
+              <div class="image-zoom rounded-xl bg-white/60 p-1.5">
+                <img
+                  src="https://images.pexels.com/photos/2113915/pexels-photo-2113915.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Mini pastel floral arrangement"
+                  class="h-28 w-full rounded-lg object-cover"
+                />
+              </div>
+              <div class="mt-2 text-xs">
+                <p class="font-semibold text-slate-800">Desk Posies</p>
+                <p class="text-[11px] text-slate-500">Perfect for slow mornings.</p>
+              </div>
+            </div>
+
+            <div
+              class="card-3d relative overflow-hidden rounded-2xl bg-gradient-to-br from-blush-100 via-white to-sage-100 p-3 shadow-soft-card"
+            >
+              <div class="image-zoom rounded-xl bg-white/60 p-1.5">
+                <img
+                  src="https://images.pexels.com/photos/1231265/pexels-photo-1231265.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Flower arrangement with ribbon"
+                  class="h-28 w-full rounded-lg object-cover"
+                />
+              </div>
+              <div class="mt-2 text-xs">
+                <p class="font-semibold text-slate-800">Occasion Sets</p>
+                <p class="text-[11px] text-slate-500">Curated for birthdays & more.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop Section -->
+      <section id="shop" class="mx-auto max-w-6xl px-4 pb-20">
+        <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div class="fade-in-up">
+            <h2 class="font-display text-3xl text-slate-900 sm:text-4xl">
+              Shop our bouquets
+            </h2>
+            <p class="mt-1 text-sm text-slate-600 sm:text-base">
+              Soft pastel blooms, made to order and wrapped in recycled paper.
+            </p>
+          </div>
+          <div class="flex gap-3 text-xs text-slate-500">
+            <button
+              id="filter-all"
+              class="rounded-full bg-slate-900 px-3 py-1.5 font-medium text-white"
+            >
+              All
+            </button>
+            <button
+              id="filter-bouquet"
+              class="rounded-full bg-white/80 px-3 py-1.5 font-medium text-slate-700 shadow-sm"
+            >
+              Bouquets
+            </button>
+            <button
+              id="filter-dried"
+              class="rounded-full bg-white/80 px-3 py-1.5 font-medium text-slate-700 shadow-sm"
+            >
+              Dried
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="product-grid"
+          class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        ></div>
+      </section>
+
+      <!-- Product Details Modal -->
+      <div
+        id="product-modal"
+        class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/40 px-4 backdrop-blur-sm"
+        aria-hidden="true"
+      >
+        <div
+          class="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+        >
+          <button
+            id="close-product-modal"
+            class="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-md hover:text-slate-800"
+          >
+            <span class="sr-only">Close</span>
+            ✕
+          </button>
+
+          <div class="grid gap-6 p-5 sm:grid-cols-2 sm:p-7">
+            <div class="space-y-3">
+              <div class="image-zoom rounded-2xl bg-slate-100/80 p-2">
+                <img
+                  id="product-modal-image"
+                  src=""
+                  alt=""
+                  class="h-64 w-full rounded-xl object-cover sm:h-72"
+                />
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-[11px] text-slate-600">
+                <div class="rounded-xl bg-slate-50 p-2">
+                  <p class="font-medium text-slate-800">Hand-tied</p>
+                  <p>Wrapped in kraft paper & silk ribbon.</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-2">
+                  <p class="font-medium text-slate-800">Fresh-picked</p>
+                  <p>Seasonal blooms from local growers.</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-2">
+                  <p class="font-medium text-slate-800">Eco-conscious</p>
+                  <p>Recyclable packaging and zero plastic.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between gap-4">
+              <div>
+                <p
+                  id="product-modal-tag"
+                  class="mb-1 inline-flex items-center rounded-full bg-blush-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-blush-600"
+                >
+                  Bouquet
+                </p>
+                <h3
+                  id="product-modal-name"
+                  class="font-display text-2xl text-slate-900"
+                >
+                  Bouquet name
+                </h3>
+                <p
+                  id="product-modal-price"
+                  class="mt-2 text-xl font-semibold text-blush-600"
+                >
+                  $00
+                </p>
+                <p
+                  id="product-modal-description"
+                  class="mt-3 text-sm leading-relaxed text-slate-600"
+                >
+                  Description here.
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                  <label
+                    for="product-modal-quantity"
+                    class="text-xs font-medium text-slate-700"
+                    >Quantity</label
+                  >
+                  <div
+                    class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50/80 px-2 py-1 text-sm"
+                  >
+                    <button
+                      id="product-modal-qty-minus"
+                      class="h-7 w-7 rounded-full text-slate-600 hover:bg-white hover:text-slate-900"
+                    >
+                      −
+                    </button>
+                    <input
+                      id="product-modal-quantity"
+                      type="number"
+                      min="1"
+                      value="1"
+                      class="w-10 border-0 bg-transparent text-center text-sm text-slate-800 focus:outline-none"
+                    />
+                    <button
+                      id="product-modal-qty-plus"
+                      class="h-7 w-7 rounded-full text-slate-600 hover:bg-white hover:text-slate-900"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+                <button
+                  id="product-modal-add-to-cart"
+                  class="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blush-500/30 hover:shadow-xl hover:shadow-blush-500/40"
+                >
+                  <span> Add to cart </span>
+                  <span class="text-base">🛒</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart / Checkout Panel -->
+      <section
+        id="cart-panel"
+        class="fixed inset-y-0 right-0 z-40 hidden w-full max-w-md transform border-l border-white/40 bg-white/95 shadow-2xl transition-transform duration-300 ease-out md:w-[420px]"
+        aria-hidden="true"
+      >
+        <div class="flex h-full flex-col">
+          <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+            <div>
+              <h2 class="font-display text-xl text-slate-900">Your cart</h2>
+              <p id="cart-summary" class="text-xs text-slate-500">
+                0 items · $0.00
+              </p>
+            </div>
+            <button
+              id="close-cart-panel"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div
+            id="cart-items"
+            class="flex-1 space-y-3 overflow-y-auto px-5 py-4 text-sm"
+          >
+            <!-- Items inserted via JS -->
+          </div>
+
+          <div class="border-t border-slate-100 bg-slate-50/70 p-5">
+            <div class="mb-3 flex items-center justify-between text-sm text-slate-700">
+              <span>Subtotal</span>
+              <span id="cart-subtotal" class="font-semibold text-slate-900"
+                >$0.00</span
+              >
+            </div>
+            <button
+              id="toggle-checkout"
+              class="mb-3 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sage-500 to-sage-400 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-sage-500/30 hover:shadow-lg hover:shadow-sage-500/40 disabled:cursor-not-allowed disabled:opacity-60"
+              disabled
+            >
+              Proceed to checkout
+            </button>
+
+            <!-- Checkout Form -->
+            <form id="checkout-form" class="max-h-0 space-y-3 overflow-hidden text-xs transition-[max-height] duration-300 ease-in-out">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label
+                    for="checkout-name"
+                    class="mb-1 block font-medium text-slate-700"
+                    >Full name</label
+                  >
+                  <input
+                    id="checkout-name"
+                    type="text"
+                    required
+                    class="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                    placeholder="Bloomy Customer"
+                  />
+                  <p
+                    data-error-for="checkout-name"
+                    class="mt-1 hidden text-[11px] text-blush-600"
+                  >
+                    Please enter your name.
+                  </p>
+                </div>
+                <div>
+                  <label
+                    for="checkout-email"
+                    class="mb-1 block font-medium text-slate-700"
+                    >Email</label
+                  >
+                  <input
+                    id="checkout-email"
+                    type="email"
+                    required
+                    class="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                    placeholder="you@example.com"
+                  />
+                  <p
+                    data-error-for="checkout-email"
+                    class="mt-1 hidden text-[11px] text-blush-600"
+                  >
+                    Enter a valid email address.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="checkout-address"
+                  class="mb-1 block font-medium text-slate-700"
+                  >Delivery address</label
+                >
+                <textarea
+                  id="checkout-address"
+                  rows="2"
+                  required
+                  class="w-full resize-none rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                  placeholder="Street, city, postal code"
+                ></textarea>
+                <p
+                  data-error-for="checkout-address"
+                  class="mt-1 hidden text-[11px] text-blush-600"
+                >
+                  Please enter your delivery address.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label
+                    for="checkout-date"
+                    class="mb-1 block font-medium text-slate-700"
+                    >Delivery date</label
+                  >
+                  <input
+                    id="checkout-date"
+                    type="date"
+                    required
+                    class="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                  />
+                  <p
+                    data-error-for="checkout-date"
+                    class="mt-1 hidden text-[11px] text-blush-600"
+                  >
+                    Choose a future date.
+                  </p>
+                </div>
+                <div>
+                  <label
+                    for="checkout-time"
+                    class="mb-1 block font-medium text-slate-700"
+                    >Preferred time</label
+                  >
+                  <select
+                    id="checkout-time"
+                    required
+                    class="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                  >
+                    <option value="">Select a slot</option>
+                    <option>9:00 - 11:00</option>
+                    <option>11:00 - 13:00</option>
+                    <option>14:00 - 16:00</option>
+                    <option>16:00 - 18:00</option>
+                  </select>
+                  <p
+                    data-error-for="checkout-time"
+                    class="mt-1 hidden text-[11px] text-blush-600"
+                  >
+                    Please select a time slot.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label
+                    for="checkout-card"
+                    class="mb-1 block font-medium text-slate-700"
+                    >Card number</label
+                  >
+                  <input
+                    id="checkout-card"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="19"
+                    required
+                    class="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                    placeholder="1234 5678 9012 3456"
+                  />
+                  <p
+                    data-error-for="checkout-card"
+                    class="mt-1 hidden text-[11px] text-blush-600"
+                  >
+                    Enter a valid card number.
+                  </p>
+                </div>
+                <div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label
+                        for="checkout-expiry"
+                        class="mb-1 block font-medium text-slate-700"
+                        >Expiry</label
+                      >
+                      <input
+                        id="checkout-expiry"
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="5"
+                        required
+                        class="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                        placeholder="MM/YY"
+                      />
+                      <p
+                        data-error-for="checkout-expiry"
+                        class="mt-1 hidden text-[11px] text-blush-600"
+                      >
+                        Enter a valid date.
+                      </p>
+                    </div>
+                    <div>
+                      <label
+                        for="checkout-cvc"
+                        class="mb-1 block font-medium text-slate-700"
+                        >CVC</label
+                      >
+                      <input
+                        id="checkout-cvc"
+                        type="password"
+                        inputmode="numeric"
+                        maxlength="4"
+                        required
+                        class="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                        placeholder="123"
+                      />
+                      <p
+                        data-error-for="checkout-cvc"
+                        class="mt-1 hidden text-[11px] text-blush-600"
+                      >
+                        Enter 3–4 digits.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="checkout-notes"
+                  class="mb-1 block font-medium text-slate-700"
+                  >Card message (optional)</label
+                >
+                <textarea
+                  id="checkout-notes"
+                  rows="2"
+                  class="w-full resize-none rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                  placeholder="Write a little note to be delivered with your flowers."
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blush-500 to-blush-400 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-md shadow-blush-500/30 hover:shadow-lg hover:shadow-blush-500/40"
+              >
+                Place order securely
+              </button>
+
+              <p class="text-[10px] text-slate-500">
+                This is a demo checkout. No real payments are processed.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="mx-auto max-w-6xl px-4 pb-20">
+        <div
+          class="grid gap-8 rounded-3xl bg-white/80 p-6 shadow-soft-card backdrop-blur-sm md:grid-cols-[1.1fr,0.9fr] md:p-10"
+        >
+          <div class="space-y-4 fade-in-up">
+            <p
+              class="inline-flex items-center rounded-full bg-blush-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-blush-600"
+            >
+              Our story
+            </p>
+            <h2 class="font-display text-3xl text-slate-900">A small studio of soft blooms.</h2>
+            <p class="text-sm leading-relaxed text-slate-600 sm:text-base">
+              Bloomy Twist began as a tiny corner studio filled with scraps of ribbon, pastel
+              petals, and hand-painted notes. Today, we still craft each bouquet by hand, pairing
+              locally grown flowers with gentle, airy designs that feel like slow Sunday mornings.
+            </p>
+            <p class="text-sm leading-relaxed text-slate-600 sm:text-base">
+              From everyday posies to once-in-a-lifetime moments, our arrangements are made with
+              intention, making sure every stem, leaf, and bow tells a story.
+            </p>
+            <div class="grid grid-cols-3 gap-4 text-xs text-slate-600 sm:text-sm">
+              <div>
+                <p class="font-semibold text-slate-900">300+</p>
+                <p>Occasions made softer.</p>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900">Local</p>
+                <p>Supporting nearby growers.</p>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900">Eco</p>
+                <p>Plastic-free packaging.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-in-up">
+            <div class="relative h-full">
+              <div
+                class="card-3d absolute inset-x-4 top-0 z-10 rounded-3xl bg-gradient-to-br from-blush-100 via-white to-sage-100 p-4 shadow-soft-card"
+              >
+                <div class="image-zoom rounded-2xl bg-white/70 p-2">
+                  <img
+                    src="https://images.pexels.com/photos/931166/pexels-photo-931166.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    alt="Florist arranging pastel flowers by hand"
+                    class="h-52 w-full rounded-xl object-cover"
+                  />
+                </div>
+                <p class="mt-3 text-xs text-slate-600">
+                  Founder Lina in the studio, tying silk ribbons and hand-writing notes for each
+                  order.
+                </p>
+              </div>
+              <div
+                class="pointer-events-none absolute bottom-0 left-0 right-10 h-40 rounded-3xl border border-dashed border-blush-200/80 bg-gradient-to-tr from-blush-50 to-sage-50/70"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="mx-auto max-w-6xl px-4 pb-8">
+        <div class="grid gap-8 md:grid-cols-[1.1fr,0.9fr]">
+          <div
+            class="rounded-3xl bg-white/80 p-6 shadow-soft-card backdrop-blur-sm md:p-8 fade-in-up"
+          >
+            <p
+              class="inline-flex items-center rounded-full bg-sage-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sage-700"
+            >
+              Visit or say hello
+            </p>
+            <h2 class="mt-3 font-display text-3xl text-slate-900">We love little notes.</h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+              Ask about custom palettes, wedding florals, or just say hi. We usually reply within
+              a few hours on weekdays.
+            </p>
+
+            <div class="mt-5 space-y-3 text-sm text-slate-700">
+              <p>
+                <span class="font-semibold text-slate-900">Studio:</span>
+                Rose Lane 17, Pastel District
+              </p>
+              <p>
+                <span class="font-semibold text-slate-900">Hours:</span>
+                Tue–Sun · 10:00 – 18:00
+              </p>
+              <p>
+                <span class="font-semibold text-slate-900">Email:</span>
+                hello@bloomytwist.studio
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="rounded-3xl bg-gradient-to-br from-blush-100/90 via-white to-sage-100/90 p-6 shadow-soft-card md:p-8 fade-in-up"
+          >
+            <h3 class="font-display text-xl text-slate-900">Send us a message</h3>
+            <p class="mt-1 text-xs text-slate-600">
+              This is a demo form; messages are not actually sent.
+            </p>
+            <form class="mt-4 space-y-3 text-xs">
+              <div>
+                <label for="contact-name" class="mb-1 block font-medium text-slate-700"
+                  >Name</label
+                >
+                <input
+                  id="contact-name"
+                  type="text"
+                  class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <label for="contact-email" class="mb-1 block font-medium text-slate-700"
+                  >Email</label
+                >
+                <input
+                  id="contact-email"
+                  type="email"
+                  class="w-full rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                  placeholder="you@example.com"
+                />
+              </div>
+              <div>
+                <label for="contact-message" class="mb-1 block font-medium text-slate-700"
+                  >Message</label
+                >
+                <textarea
+                  id="contact-message"
+                  rows="3"
+                  class="w-full resize-none rounded-xl border border-slate-200 bg-white/90 px-3 py-2 text-xs text-slate-800 input-focus-ring"
+                  placeholder="Tell us about your occasion."
+                ></textarea>
+              </div>
+              <button
+                type="button"
+                class="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-md shadow-slate-900/30 hover:bg-slate-800"
+              >
+                Send message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4 opacity-0 transition-opacity duration-300"
+    >
+      <div
+        class="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-medium text-white shadow-lg shadow-slate-900/40"
+      >
+        <span id="toast-message">Item added to cart.</span>
+      </div>
+    </div>
+
+    <!-- JS App -->
+    <script src="./app.js"></script>
+  </body>
+</html>

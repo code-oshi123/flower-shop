@@ -1,0 +1,11 @@
+{
+  "name": "bloomy-twist-flower-shop",
+  "version": "1.0.0",
+  "description": "Modern responsive demo web app for a handmade flower shop, built with HTML, Tailwind CSS (CDN), and vanilla JavaScript.",
+  "scripts": {
+    "start": "echo \"Open index.html in your browser\""
+  },
+  "dependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}
